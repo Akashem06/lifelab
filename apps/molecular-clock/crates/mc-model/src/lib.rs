@@ -4,6 +4,7 @@ pub mod alignment;
 pub mod ancestral;
 pub mod error;
 pub mod events;
+pub mod newick;
 pub mod protocol;
 pub mod species;
 pub mod tree;

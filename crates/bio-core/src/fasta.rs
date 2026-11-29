@@ -48,7 +48,7 @@ mod tests {
 
     #[test]
     fn parses_multiline_records() {
-        let input = ">human HBB\nMVHLT\nPEEK\n>mouse\nMVHLT\n";
+        let input = ">human RHO\nMVHLT\nPEEK\n>mouse\nMVHLT\n";
         let seqs = parse(input, Alphabet::Protein).unwrap();
         assert_eq!(seqs.len(), 2);
         assert_eq!(seqs[0].id(), "human");

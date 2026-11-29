@@ -21,10 +21,10 @@ mod tests {
 
     #[test]
     fn builds_ortholog_route() {
-        let gene = GeneSymbol::parse("hbb").unwrap();
+        let gene = GeneSymbol::parse("rho").unwrap();
         assert_eq!(
             orthologs("https://proxy.dev/", &gene, SpeciesSet::Mammals),
-            "https://proxy.dev/v1/orthologs/HBB?set=mammals"
+            "https://proxy.dev/v1/orthologs/RHO?set=mammals"
         );
     }
 

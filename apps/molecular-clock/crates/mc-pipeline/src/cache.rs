@@ -55,7 +55,7 @@ mod tests {
 
     fn request(set: SpeciesSet) -> Request {
         Request {
-            symbol: GeneSymbol::parse("HBB").unwrap(),
+            symbol: GeneSymbol::parse("RHO").unwrap(),
             species_set: set,
         }
     }

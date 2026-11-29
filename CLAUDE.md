@@ -47,7 +47,8 @@ Rules:
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-cargo run -p mc-cli -- distances apps/molecular-clock/tests/fixtures/hbb_toy.fa
+cargo run -p mc-cli -- run RHO --compare apps/molecular-clock/tests/fixtures/rho_ensembl_genetree.nwk  # proxy must be running
+sh scripts/fetch-fixtures.sh  # refresh RHO fixtures from Ensembl via the local proxy
 cd apps/molecular-clock/web && npm run wasm && npm run dev
 cd apps/molecular-clock/proxy && npm run dev
 ```

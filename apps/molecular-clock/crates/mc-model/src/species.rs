@@ -49,7 +49,7 @@ mod tests {
 
     #[test]
     fn normalizes_symbols() {
-        assert_eq!(GeneSymbol::parse(" hbb ").unwrap().as_str(), "HBB");
+        assert_eq!(GeneSymbol::parse(" rho ").unwrap().as_str(), "RHO");
     }
 
     #[test]

@@ -11,17 +11,21 @@
 
 ## Milestone 1: CLI skeleton
 
-Goal: `mclock run HBB --set vertebrates` prints a Newick tree for 10 vertebrates that matches
-the Ensembl gene tree topology.
+Goal: `mclock run RHO --set vertebrates` prints a Newick tree for 10 vertebrates that matches
+the Ensembl gene tree topology. (RHO, not HBB: Ensembl Compara has no HBB orthologs in 6 of
+the 10 species.)
 
-- [ ] `numerics::optimize::brent`
-- [ ] BLOSUM62 table in `mc-align::scoring`
-- [ ] `mc-align::pairwise::global` (Gotoh), golden tests against hand-checked fixtures
-- [ ] `mc-align::progressive::align` with refinement
-- [ ] `mc-phylo::nj::neighbor_joining`, checked against a textbook example
-- [ ] Native `DataSource` for the CLI (reqwest against the proxy)
-- [ ] Proxy `/v1/orthologs/:gene` on Ensembl REST via `politeFetch`
-- [ ] Compare against Ensembl's published gene tree
+- [x] `numerics::optimize::brent`
+- [x] BLOSUM62 table in `mc-align::scoring`
+- [x] `mc-align::pairwise::global` (Gotoh), hand-checked cases plus property tests
+- [x] `mc-align::progressive::align` (UPGMA guide tree, profile merges, refinement)
+- [x] `mc-phylo::nj::neighbor_joining`, checked against a textbook example
+- [x] `mc-phylo::compare::robinson_foulds` and `Tree::from_newick`
+- [x] Native `DataSource` for the CLI (ureq against the proxy)
+- [x] Proxy `/v1/orthologs/:gene` on Ensembl REST via `politeFetch`
+- [ ] Compare against Ensembl's published gene tree: RF = 4 of 14. Every well-supported
+      clade matches; NJ and Ensembl disagree only on the placental root (internal branches
+      under 0.01). Decide whether that is done or waits for likelihood in milestone 2.
 
 ## Milestone 2: likelihood and ancestors
 

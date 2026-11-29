@@ -1,5 +1,6 @@
 //! Tree inference. Knows nothing about time or the slider.
 
+pub mod compare;
 pub mod distance;
 pub mod error;
 pub mod likelihood;

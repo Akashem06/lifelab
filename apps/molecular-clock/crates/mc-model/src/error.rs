@@ -16,4 +16,9 @@ pub enum ModelError {
     EmptyTree,
     #[error("gene symbol {0:?} is not valid")]
     InvalidGeneSymbol(String),
+    #[error("invalid Newick at byte {position}: {reason}")]
+    InvalidNewick {
+        position: usize,
+        reason: &'static str,
+    },
 }

@@ -8,6 +8,8 @@ pub enum PhyloError {
     Saturated(f64),
     #[error("need at least three taxa, got {0}")]
     TooFewTaxa(usize),
+    #[error("taxon {0:?} is missing from a tree or appears more than once")]
+    TaxonMismatch(String),
     #[error(transparent)]
     Model(#[from] ModelError),
     #[error("cancelled")]

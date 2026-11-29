@@ -1,3 +1,5 @@
+use bio_core::BioError;
+use mc_model::ModelError;
 use thiserror::Error;
 use worker_bridge::Cancelled;
 
@@ -7,6 +9,10 @@ pub enum AlignError {
     TooFewSequences(usize),
     #[error("CDS for {id} does not translate to its protein")]
     CdsMismatch { id: String },
+    #[error(transparent)]
+    Sequence(#[from] BioError),
+    #[error(transparent)]
+    Model(#[from] ModelError),
     #[error("cancelled")]
     Cancelled,
 }

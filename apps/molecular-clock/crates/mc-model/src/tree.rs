@@ -57,6 +57,23 @@ impl Tree {
         Ok(parent)
     }
 
+    pub fn from_newick(text: &str) -> Result<Self, ModelError> {
+        crate::newick::parse(text)
+    }
+
+    pub fn set_label(&mut self, id: NodeId, label: Option<String>) {
+        self.nodes[id.index()].label = label;
+    }
+
+    /// Renames every label `rename` maps; others stay as they are.
+    pub fn relabel(&mut self, rename: impl Fn(&str) -> Option<String>) {
+        for node in &mut self.nodes {
+            if let Some(new) = node.label.as_deref().and_then(&rename) {
+                node.label = Some(new);
+            }
+        }
+    }
+
     pub fn node(&self, id: NodeId) -> &Node {
         &self.nodes[id.index()]
     }

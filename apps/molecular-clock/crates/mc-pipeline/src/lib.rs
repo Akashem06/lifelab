@@ -7,5 +7,5 @@ pub mod stage;
 
 pub use cache::CacheKey;
 pub use error::PipelineError;
-pub use run::{run, Request};
+pub use run::{run, run_tree, Inferred, Request};
 pub use stage::Stage;
