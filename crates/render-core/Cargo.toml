@@ -1,0 +1,12 @@
+[package]
+name = "render-core"
+description = "wgpu setup, camera, colormaps and text atlas"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

@@ -1,0 +1,26 @@
+[package]
+name = "mc-cli"
+description = "Native CLI: run the pipeline, build gene packs, benchmark"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "mclock"
+path = "src/main.rs"
+
+[features]
+default = ["parallel"]
+parallel = ["mc-pipeline/parallel"]
+
+[dependencies]
+bio-core.workspace = true
+mc-model.workspace = true
+mc-phylo.workspace = true
+mc-pipeline.workspace = true
+anyhow.workspace = true
+clap.workspace = true

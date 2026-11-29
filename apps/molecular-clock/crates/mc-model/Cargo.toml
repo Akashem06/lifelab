@@ -1,0 +1,20 @@
+[package]
+name = "mc-model"
+description = "Domain types for Molecular Clock"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+ts = ["dep:ts-rs"]
+
+[dependencies]
+bio-core.workspace = true
+worker-bridge.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+ts-rs = { workspace = true, optional = true }

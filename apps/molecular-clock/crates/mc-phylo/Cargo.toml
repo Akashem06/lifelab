@@ -1,0 +1,24 @@
+[package]
+name = "mc-phylo"
+description = "Distances, neighbor-joining, substitution models and Felsenstein likelihood"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+parallel = ["dep:rayon"]
+
+[dependencies]
+mc-model.workspace = true
+numerics.workspace = true
+worker-bridge.workspace = true
+thiserror.workspace = true
+rayon = { workspace = true, optional = true }
+
+[dev-dependencies]
+bio-core.workspace = true
+proptest.workspace = true

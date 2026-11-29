@@ -1,0 +1,15 @@
+[package]
+name = "mc-ancestral"
+description = "Marginal ancestral state reconstruction"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+mc-model.workspace = true
+mc-phylo.workspace = true
+worker-bridge.workspace = true

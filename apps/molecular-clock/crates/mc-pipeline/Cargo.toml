@@ -1,0 +1,29 @@
+[package]
+name = "mc-pipeline"
+description = "Runs fetch, align, tree, reconstruct and timeline stages with progress, cancel and cache keys"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+parallel = ["mc-align/parallel", "mc-phylo/parallel"]
+
+[dependencies]
+bio-core.workspace = true
+mc-model.workspace = true
+mc-fetch.workspace = true
+mc-align.workspace = true
+mc-phylo.workspace = true
+mc-ancestral.workspace = true
+mc-timeline.workspace = true
+worker-bridge.workspace = true
+blake3.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+pollster.workspace = true

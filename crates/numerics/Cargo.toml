@@ -1,0 +1,15 @@
+[package]
+name = "numerics"
+description = "Small dense linear algebra, eigendecomposition and 1D optimizers"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true

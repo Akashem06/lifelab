@@ -1,0 +1,26 @@
+[package]
+name = "mc-wasm"
+description = "wasm-bindgen API: compute entrypoint for the worker, TimelineView for the main thread"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mc-fetch.workspace = true
+mc-model.workspace = true
+mc-pipeline.workspace = true
+mc-timeline.workspace = true
+worker-bridge.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+serde-wasm-bindgen.workspace = true

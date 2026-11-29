@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 700" role="img" aria-label="System diagram: the compute worker runs the pipeline once, fetching through the proxy's edge cache and per-upstream token bucket; the finished timeline moves to the main thread, where the slider does a lookup per frame.">
+<style>
+  .bg { fill: #f7f8fa }
+  .zone { fill: #eef1f5; stroke: #d3d9e2 }
+  .dashed { stroke-dasharray: 5 4 }
+  .box { fill: #ffffff; stroke: #aab3c2; stroke-width: 1 }
+  .accent { stroke: #0f766e; stroke-width: 2 }
+  .rule { stroke: #d3d9e2 }
+  .edge { fill: none; stroke: #3b4556; stroke-width: 1.4 }
+  .edge.accent { stroke: #0f766e; stroke-width: 2 }
+  .edge.dashed { stroke: #7a8496 }
+  .head { fill: #3b4556 }
+  .head-accent { fill: #0f766e }
+  text { font-family: "IBM Plex Sans", Inter, system-ui, sans-serif }
+  .t { font-size: 13px; font-weight: 600; fill: #1b2230 }
+  .s { font-size: 11px; fill: #5c6678 }
+  .m { font-size: 11px; fill: #5c6678; font-family: "IBM Plex Mono", ui-monospace, monospace }
+  .h { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; fill: #5c6678 }
+  .l { font-size: 11px; fill: #3b4556 }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace }
+  .accent-text { fill: #0f766e; font-weight: 600 }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #12161d }
+    .zone { fill: #1a2029; stroke: #313a47 }
+    .box { fill: #222a35; stroke: #4a5566 }
+    .accent, .edge.accent { stroke: #2dd4bf }
+    .rule { stroke: #313a47 }
+    .edge { stroke: #b8c0cc }
+    .edge.dashed { stroke: #7f8a9b }
+    .head { fill: #b8c0cc }
+    .head-accent, .accent-text { fill: #2dd4bf }
+    .t { fill: #e7eaf0 }
+    .s, .m, .h { fill: #98a2b3 }
+    .l { fill: #c3cad5 }
+  }
+</style>
+<rect class="bg" x="0" y="0" width="1280" height="700"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head-accent"/></marker></defs>
+<rect x="20" y="20" width="300" height="528" rx="10" class="zone"/>
+<text x="40" y="46" class="h" text-anchor="start">BROWSER · MAIN THREAD</text>
+<rect x="380" y="20" width="260" height="528" rx="10" class="zone"/>
+<text x="400" y="46" class="h" text-anchor="start">COMPUTE WORKER</text>
+<rect x="700" y="20" width="280" height="528" rx="10" class="zone"/>
+<text x="720" y="46" class="h" text-anchor="start">CLOUDFLARE EDGE</text>
+<rect x="1040" y="20" width="220" height="528" rx="10" class="zone"/>
+<text x="1060" y="46" class="h" text-anchor="start">UPSTREAM APIS</text>
+<rect x="20" y="572" width="1240" height="108" rx="10" class="zone dashed"/>
+<text x="40" y="598" class="h" text-anchor="start">NATIVE · SAME CRATES</text>
+<rect x="60" y="70" width="240" height="44" rx="6" class="box"/>
+<text x="180.0" y="89.0" class="t" text-anchor="middle">app store</text>
+<text x="180.0" y="105.0" class="s" text-anchor="middle">gene · t · site</text>
+<rect x="60" y="140" width="74" height="40" rx="6" class="box"/>
+<text x="97.0" y="164.0" class="t" text-anchor="middle">Tree</text>
+<rect x="143" y="140" width="74" height="40" rx="6" class="box"/>
+<text x="180.0" y="164.0" class="t" text-anchor="middle">Alignment</text>
+<rect x="226" y="140" width="74" height="40" rx="6" class="box"/>
+<text x="263.0" y="164.0" class="t" text-anchor="middle">Structure</text>
+<path d="M180 114 V138" class="edge" marker-end="url(#arrow)"/>
+<text x="188" y="131" class="l" text-anchor="start">subscribe</text>
+<rect x="60" y="206" width="240" height="44" rx="6" class="box"/>
+<text x="180.0" y="225.0" class="t" text-anchor="middle">time slider</text>
+<text x="180.0" y="241.0" class="s" text-anchor="middle">writes t to the store</text>
+<rect x="60" y="290" width="240" height="44" rx="6" class="box"/>
+<text x="180.0" y="309.0" class="t" text-anchor="middle">ComputeClient</text>
+<text x="180.0" y="325.0" class="s" text-anchor="middle">request ids · cancel</text>
+<rect x="60" y="368" width="240" height="44" rx="6" class="box"/>
+<text x="180.0" y="387.0" class="t" text-anchor="middle">IndexedDB</text>
+<text x="180.0" y="403.0" class="s" text-anchor="middle">results keyed by CacheKey</text>
+<rect x="60" y="440" width="240" height="56" rx="6" class="box accent"/>
+<text x="180.0" y="465.0" class="t" text-anchor="middle">TimelineView</text>
+<text x="180.0" y="481.0" class="s" text-anchor="middle">WASM instance 2 · lookups only</text>
+<path d="M240 334 V366" class="edge" marker-end="url(#arrow)"/>
+<text x="248" y="354" class="l" text-anchor="start">check first</text>
+<path d="M120 440 V414" class="edge" marker-end="url(#arrow)"/>
+<text x="128" y="431" class="l" text-anchor="start">persist</text>
+<path d="M60 228 H40 V468 H58" class="edge accent" marker-end="url(#arrow-accent)"/>
+<text x="33" y="348" class="l accent-text" text-anchor="middle" transform="rotate(-90 33 348)">state_at(t) every frame</text>
+<path d="M300 300 H350 V92 H398" class="edge" marker-end="url(#arrow)"/>
+<text x="344" y="196" class="l" text-anchor="middle" transform="rotate(-90 344 196)">LoadGene{id}</text>
+<rect x="400" y="70" width="220" height="44" rx="6" class="box"/>
+<text x="510.0" y="89.0" class="t" text-anchor="middle">load_gene</text>
+<text x="510.0" y="105.0" class="s" text-anchor="middle">mc-wasm entry</text>
+<path d="M510 114 V134" class="edge" marker-end="url(#arrow)"/>
+<rect x="400" y="136" width="220" height="40" rx="6" class="box"/>
+<text x="414" y="160.0" class="t" text-anchor="start">fetch</text>
+<text x="606" y="160.0" class="m" text-anchor="end">mc-fetch</text>
+<path d="M510 176 V190" class="edge" marker-end="url(#arrow)"/>
+<rect x="400" y="192" width="220" height="40" rx="6" class="box"/>
+<text x="414" y="216.0" class="t" text-anchor="start">align</text>
+<text x="606" y="216.0" class="m" text-anchor="end">mc-align</text>
+<path d="M510 232 V246" class="edge" marker-end="url(#arrow)"/>
+<rect x="400" y="248" width="220" height="40" rx="6" class="box"/>
+<text x="414" y="272.0" class="t" text-anchor="start">tree</text>
+<text x="606" y="272.0" class="m" text-anchor="end">mc-phylo</text>
+<path d="M510 288 V302" class="edge" marker-end="url(#arrow)"/>
+<rect x="400" y="304" width="220" height="40" rx="6" class="box"/>
+<text x="414" y="328.0" class="t" text-anchor="start">reconstruct</text>
+<text x="606" y="328.0" class="m" text-anchor="end">mc-ancestral</text>
+<path d="M510 344 V358" class="edge" marker-end="url(#arrow)"/>
+<rect x="400" y="360" width="220" height="40" rx="6" class="box"/>
+<text x="414" y="384.0" class="t" text-anchor="start">timeline</text>
+<text x="606" y="384.0" class="m" text-anchor="end">mc-timeline</text>
+<path d="M510 400 V446" class="edge" marker-end="url(#arrow)"/>
+<rect x="400" y="448" width="220" height="40" rx="6" class="box"/>
+<text x="510.0" y="472.0" class="t" text-anchor="middle">Timeline (bytes)</text>
+<path d="M400 468 H302" class="edge" marker-end="url(#arrow)"/>
+<text x="350" y="460" class="l" text-anchor="middle">Ready{id}</text>
+<text x="350" y="482" class="l" text-anchor="middle">transferred</text>
+<path d="M300 322 H390 M390 156 V380" class="edge dashed"/>
+<path d="M390 156 H400" class="edge dashed"/>
+<path d="M390 212 H400" class="edge dashed"/>
+<path d="M390 268 H400" class="edge dashed"/>
+<path d="M390 324 H400" class="edge dashed"/>
+<path d="M390 380 H400" class="edge dashed"/>
+<text x="345" y="316" class="l" text-anchor="middle">cancel flag</text>
+<path d="M620 156 H718" class="edge" marker-end="url(#arrow)"/>
+<text x="670" y="148" class="l mono" text-anchor="middle">GET /v1/*</text>
+<rect x="720" y="136" width="240" height="44" rx="6" class="box"/>
+<text x="840.0" y="155.0" class="t" text-anchor="middle">edge cache</text>
+<text x="840.0" y="171.0" class="s" text-anchor="middle">checked first · 7 to 30 day TTL</text>
+<rect x="720" y="196" width="240" height="44" rx="6" class="box"/>
+<text x="840.0" y="215.0" class="t" text-anchor="middle">inbound limit</text>
+<text x="840.0" y="231.0" class="s" text-anchor="middle">60 req/min per IP</text>
+<rect x="720" y="256" width="240" height="44" rx="6" class="box"/>
+<text x="840.0" y="275.0" class="t" text-anchor="middle">typed routes</text>
+<text x="840.0" y="291.0" class="s" text-anchor="middle">orthologs, divergence, structure</text>
+<rect x="720" y="316" width="240" height="56" rx="6" class="box"/>
+<text x="840.0" y="341.0" class="t" text-anchor="middle">UpstreamLimiter</text>
+<text x="840.0" y="357.0" class="s" text-anchor="middle">Durable Object · token bucket</text>
+<path d="M840 180 V194" class="edge" marker-end="url(#arrow)"/>
+<path d="M840 240 V254" class="edge" marker-end="url(#arrow)"/>
+<path d="M840 300 V314" class="edge" marker-end="url(#arrow)"/>
+<rect x="720" y="448" width="240" height="40" rx="6" class="box"/>
+<text x="840.0" y="472.0" class="t" text-anchor="middle">R2 · gene packs</text>
+<path d="M960 344 H1058" class="edge" marker-end="url(#arrow)"/>
+<text x="1010" y="336" class="l" text-anchor="middle">reserve, fetch</text>
+<rect x="1060" y="136" width="180" height="260" rx="6" class="box"/>
+<text x="1074" y="158" class="t" text-anchor="start">Ensembl</text>
+<text x="1074" y="174" class="s" text-anchor="start">orthologs, CDS</text>
+<text x="1226" y="158" class="m" text-anchor="end">12/s</text>
+<line x1="1060" y1="188" x2="1240" y2="188" class="rule"/>
+<text x="1074" y="210" class="t" text-anchor="start">NCBI</text>
+<text x="1074" y="226" class="s" text-anchor="start">fallback, taxonomy</text>
+<text x="1226" y="210" class="m" text-anchor="end">3/s</text>
+<line x1="1060" y1="240" x2="1240" y2="240" class="rule"/>
+<text x="1074" y="262" class="t" text-anchor="start">UniProt</text>
+<text x="1074" y="278" class="s" text-anchor="start">annotation</text>
+<text x="1226" y="262" class="m" text-anchor="end">10/s</text>
+<line x1="1060" y1="292" x2="1240" y2="292" class="rule"/>
+<text x="1074" y="314" class="t" text-anchor="start">AlphaFold</text>
+<text x="1074" y="330" class="s" text-anchor="start">3D structure</text>
+<text x="1226" y="314" class="m" text-anchor="end">10/s</text>
+<line x1="1060" y1="344" x2="1240" y2="344" class="rule"/>
+<text x="1074" y="366" class="t" text-anchor="start">TimeTree</text>
+<text x="1074" y="382" class="s" text-anchor="start">divergence times</text>
+<text x="1226" y="366" class="m" text-anchor="end">2/s</text>
+<path d="M760 488 V520 H270 V498" class="edge" marker-end="url(#arrow)"/>
+<text x="520" y="514" class="l" text-anchor="middle">curated packs skip the pipeline</text>
+<rect x="400" y="606" width="220" height="52" rx="6" class="box"/>
+<text x="510.0" y="629.0" class="t" text-anchor="middle">mc-cli</text>
+<text x="510.0" y="645.0" class="s" text-anchor="middle">rayon · ChannelSink (mpsc)</text>
+<path d="M620 632 H840 V490" class="edge" marker-end="url(#arrow)"/>
+<text x="730" y="624" class="l" text-anchor="middle">mclock pack, upload</text>
+<text x="40" y="624" class="s" text-anchor="start">Same pipeline crates as the worker.</text>
+<text x="40" y="642" class="s" text-anchor="start">Tests swap in MockSource: no network.</text>
+</svg>
